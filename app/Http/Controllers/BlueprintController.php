@@ -24,6 +24,7 @@ class BlueprintController extends Controller
      * @queryParam page integer Page number. Example: 1
      *
      * @apiResourceCollection App\Http\Resources\BlueprintResource
+     *
      * @apiResourceModel App\Models\Blueprint paginate=15
      */
     public function index(): AnonymousResourceCollection
@@ -54,6 +55,7 @@ class BlueprintController extends Controller
      * @bodyParam regles_supplementaires string Additional rules in free text. Example: Always include a call to action
      *
      * @apiResource App\Http\Resources\BlueprintResource
+     *
      * @apiResourceModel App\Models\Blueprint
      *
      * @response 201 {
@@ -92,6 +94,7 @@ class BlueprintController extends Controller
      * @urlParam id integer required The blueprint ID. Example: 1
      *
      * @apiResource App\Http\Resources\BlueprintResource
+     *
      * @apiResourceModel App\Models\Blueprint
      *
      * @response 403 {
@@ -124,6 +127,7 @@ class BlueprintController extends Controller
      * @bodyParam regles_supplementaires string Additional rules in free text. Example: No marketing speak
      *
      * @apiResource App\Http\Resources\BlueprintResource
+     *
      * @apiResourceModel App\Models\Blueprint
      *
      * @response 403 {
@@ -164,6 +168,7 @@ class BlueprintController extends Controller
      * @urlParam id integer required The blueprint ID to duplicate. Example: 1
      *
      * @apiResource App\Http\Resources\BlueprintResource
+     *
      * @apiResourceModel App\Models\Blueprint
      *
      * @response 201 {

@@ -4,6 +4,7 @@ use App\Ai\Tools\GetPostHistory;
 use App\Models\GeneratedPost;
 use App\Models\RawContent;
 use App\Models\User;
+use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Ai\Tools\Request;
 
 test('get post history returns formatted post data', function () {
@@ -60,7 +61,7 @@ test('get post history shows posted_at when set', function () {
 });
 
 test('get post history has correct schema structure', function () {
-    $mock = Mockery::mock(\Illuminate\Contracts\JsonSchema\JsonSchema::class);
+    $mock = Mockery::mock(JsonSchema::class);
     $mock->shouldReceive('integer')->andReturnSelf();
     $mock->shouldReceive('required')->andReturnSelf();
 

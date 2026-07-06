@@ -10,7 +10,7 @@ class BlueprintService
     {
         $clone = $original->replicate();
         $clone->user_id = $userId;
-        $clone->title = $original->title . ' (copy)';
+        $clone->title = $original->title.' (copy)';
         $clone->save();
 
         return $clone;

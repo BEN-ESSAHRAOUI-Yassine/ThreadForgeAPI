@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Models\Blueprint;
 use App\Models\RawContent;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
-use RuntimeException;
 
 use function Laravel\Ai\agent;
 
@@ -45,7 +44,7 @@ class AiGenerationService
         $rules = collect($blueprint->rules ?? [])->map(fn ($value, $key) => "- {$key}: {$value}")->implode("\n");
 
         $forbiddenWords = ! empty($blueprint->forbidden_words)
-            ? "Forbidden words to avoid:\n" . collect($blueprint->forbidden_words)->map(fn ($word) => "- {$word}")->implode("\n")
+            ? "Forbidden words to avoid:\n".collect($blueprint->forbidden_words)->map(fn ($word) => "- {$word}")->implode("\n")
             : 'None.';
 
         $allowEmojis = $blueprint->allow_emojis ? 'Yes' : 'No';

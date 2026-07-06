@@ -34,7 +34,7 @@ class GetCampaignRules implements Tool
             "Tone: {$blueprint->tone}",
             "Max Hashtags: {$blueprint->max_hashtags}",
             "Max Characters: {$blueprint->max_caracteres}",
-            "Allow Emojis: " . ($blueprint->allow_emojis ? 'Yes' : 'No'),
+            'Allow Emojis: '.($blueprint->allow_emojis ? 'Yes' : 'No'),
             "Forbidden Words: {$forbidden}",
             "Additional Rules: {$blueprint->regles_supplementaires}",
         ]);

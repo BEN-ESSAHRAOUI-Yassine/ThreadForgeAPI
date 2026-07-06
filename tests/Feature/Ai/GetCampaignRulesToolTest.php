@@ -3,6 +3,7 @@
 use App\Ai\Tools\GetCampaignRules;
 use App\Models\Blueprint;
 use App\Models\User;
+use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Ai\Tools\Request;
 
 test('get campaign rules returns formatted blueprint data', function () {
@@ -57,7 +58,7 @@ test('get campaign rules handles no forbidden words', function () {
 });
 
 test('get campaign rules has correct schema structure', function () {
-    $mock = Mockery::mock(\Illuminate\Contracts\JsonSchema\JsonSchema::class);
+    $mock = Mockery::mock(JsonSchema::class);
     $mock->shouldReceive('integer')->andReturnSelf();
     $mock->shouldReceive('required')->andReturnSelf();
 

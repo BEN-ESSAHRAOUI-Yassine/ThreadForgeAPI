@@ -7,7 +7,6 @@ use App\Models\RawContent;
 use App\Models\User;
 use App\Services\AiGenerationService;
 use Illuminate\Support\Facades\Bus;
-use Illuminate\Support\Facades\Queue;
 
 beforeEach(function () {
     $this->user = User::factory()->create();
@@ -110,12 +109,12 @@ test('job updates status to failed when AI generation throws', function () {
     $this->mock(AiGenerationService::class)
         ->shouldReceive('generate')
         ->once()
-        ->andThrow(new \RuntimeException('AI provider unavailable'));
+        ->andThrow(new RuntimeException('AI provider unavailable'));
 
     $job = new GeneratePostJob($rawContent->id);
 
     expect(fn () => $job->handle(app(AiGenerationService::class)))
-        ->toThrow(\RuntimeException::class, 'AI provider unavailable');
+        ->toThrow(RuntimeException::class, 'AI provider unavailable');
 
     $rawContent->refresh();
 
