@@ -11,6 +11,11 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class BlueprintController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Blueprint::class);
+    }
+
     /**
      * List all blueprints
      *
@@ -95,8 +100,6 @@ class BlueprintController extends Controller
      */
     public function show(Blueprint $blueprint): BlueprintResource
     {
-        abort_if($blueprint->user_id !== auth()->id(), 403);
-
         return new BlueprintResource($blueprint);
     }
 
@@ -129,8 +132,6 @@ class BlueprintController extends Controller
      */
     public function update(BlueprintRequest $request, Blueprint $blueprint): BlueprintResource
     {
-        abort_if($blueprint->user_id !== auth()->id(), 403);
-
         $blueprint->update($request->validated());
 
         return new BlueprintResource($blueprint);
@@ -150,8 +151,6 @@ class BlueprintController extends Controller
      */
     public function destroy(Blueprint $blueprint): JsonResponse
     {
-        abort_if($blueprint->user_id !== auth()->id(), 403);
-
         $blueprint->delete();
 
         return response()->json(null, 204);
@@ -179,7 +178,7 @@ class BlueprintController extends Controller
      */
     public function duplicate(Blueprint $blueprint, BlueprintService $service): JsonResponse
     {
-        abort_if($blueprint->user_id !== auth()->id(), 403);
+        $this->authorize('duplicate', $blueprint);
 
         $clone = $service->duplicate($blueprint, auth()->id());
 

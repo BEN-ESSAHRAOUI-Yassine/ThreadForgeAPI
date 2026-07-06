@@ -43,7 +43,7 @@ class ChatController extends Controller
      */
     public function __invoke(GeneratedPost $post, ChatRequest $request): JsonResponse
     {
-        abort_if($post->rawContent->user_id !== auth()->id(), 403);
+        $this->authorize('view', $post);
 
         $user = auth()->user();
 
