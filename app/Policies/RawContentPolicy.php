@@ -8,6 +8,11 @@ use App\Models\User;
 
 class RawContentPolicy
 {
+    public function viewAny(User $user): bool
+    {
+        return true;
+    }
+
     public function view(User $user, RawContent $rawContent): bool
     {
         return $rawContent->user_id === $user->id;
