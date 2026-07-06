@@ -10,11 +10,6 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class GeneratedPostController extends Controller
 {
-    public function __construct()
-    {
-        $this->authorizeResource(GeneratedPost::class);
-    }
-
     /**
      * List all generated posts
      *
@@ -52,6 +47,8 @@ class GeneratedPostController extends Controller
      */
     public function show(GeneratedPost $generatedPost): GeneratedPostResource
     {
+        $this->authorize('view', $generatedPost);
+
         return new GeneratedPostResource($generatedPost);
     }
 
@@ -93,6 +90,7 @@ class GeneratedPostController extends Controller
      */
     public function update(UpdateGeneratedPostStatusRequest $request, GeneratedPost $generatedPost): JsonResponse
     {
+        $this->authorize('update', $generatedPost);
         $newStatus = $request->validated()['statut'];
 
         $data = ['statut' => $newStatus];

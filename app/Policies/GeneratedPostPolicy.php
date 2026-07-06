@@ -7,6 +7,11 @@ use App\Models\User;
 
 class GeneratedPostPolicy
 {
+    public function viewAny(User $user): bool
+    {
+        return true;
+    }
+
     public function view(User $user, GeneratedPost $generatedPost): bool
     {
         return $generatedPost->rawContent->user_id === $user->id;

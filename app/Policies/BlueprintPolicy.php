@@ -7,6 +7,11 @@ use App\Models\User;
 
 class BlueprintPolicy
 {
+    public function viewAny(User $user): bool
+    {
+        return true;
+    }
+
     public function view(User $user, Blueprint $blueprint): bool
     {
         return $blueprint->user_id === $user->id;
