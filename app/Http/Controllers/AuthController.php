@@ -81,7 +81,7 @@ class AuthController extends Controller
     {
         $user = $authService->attemptLogin($request->only('email', 'password'));
 
-        if (!$user) {
+        if (! $user) {
             return response()->json([
                 'message' => 'Invalid credentials',
             ], 401);

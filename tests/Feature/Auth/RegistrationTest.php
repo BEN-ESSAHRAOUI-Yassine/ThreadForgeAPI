@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\User;
-use App\Http\Resources\UserResource;
 
 test('users can register with valid data', function () {
     $response = $this->postJson('/api/register', [

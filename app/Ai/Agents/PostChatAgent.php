@@ -4,7 +4,6 @@ namespace App\Ai\Agents;
 
 use App\Ai\Tools\GetCampaignRules;
 use App\Ai\Tools\GetPostHistory;
-use App\Models\GeneratedPost;
 use Laravel\Ai\Attributes\MaxTokens;
 use Laravel\Ai\Attributes\Model;
 use Laravel\Ai\Attributes\Provider;

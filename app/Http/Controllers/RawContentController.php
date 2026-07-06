@@ -25,6 +25,7 @@ class RawContentController extends Controller
      * @queryParam page integer Page number. Example: 1
      *
      * @apiResourceCollection App\Http\Resources\RawContentResource
+     *
      * @apiResourceModel App\Models\RawContent paginate=15
      */
     public function index(): AnonymousResourceCollection
@@ -47,6 +48,7 @@ class RawContentController extends Controller
      * @bodyParam blueprint_id integer required The ID of the blueprint to use for generation. Must belong to you. Example: 1
      *
      * @apiResource App\Http\Resources\RawContentResource
+     *
      * @apiResourceModel App\Models\RawContent
      *
      * @response 202 {
@@ -92,6 +94,7 @@ class RawContentController extends Controller
      * @urlParam id integer required The raw content ID. Example: 1
      *
      * @apiResource App\Http\Resources\RawContentResource
+     *
      * @apiResourceModel App\Models\RawContent
      *
      * @response 403 {

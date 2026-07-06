@@ -18,6 +18,7 @@ class GeneratedPostController extends Controller
      * @queryParam page integer Page number. Example: 1
      *
      * @apiResourceCollection App\Http\Resources\GeneratedPostResource
+     *
      * @apiResourceModel App\Models\GeneratedPost paginate=15
      */
     public function index(): AnonymousResourceCollection
@@ -39,6 +40,7 @@ class GeneratedPostController extends Controller
      * @urlParam id integer required The generated post ID. Example: 1
      *
      * @apiResource App\Http\Resources\GeneratedPostResource
+     *
      * @apiResourceModel App\Models\GeneratedPost
      *
      * @response 403 {

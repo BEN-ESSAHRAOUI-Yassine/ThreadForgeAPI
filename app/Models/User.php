@@ -7,6 +7,8 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Ai\Concerns\HasConversations;
@@ -32,12 +34,12 @@ class User extends Authenticatable
         ];
     }
 
-    public function blueprints(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function blueprints(): HasMany
     {
         return $this->hasMany(Blueprint::class);
     }
 
-    public function generatedPosts(): \Illuminate\Database\Eloquent\Relations\HasManyThrough
+    public function generatedPosts(): HasManyThrough
     {
         return $this->hasManyThrough(GeneratedPost::class, RawContent::class);
     }

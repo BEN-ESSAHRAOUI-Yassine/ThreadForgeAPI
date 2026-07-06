@@ -24,7 +24,7 @@ class GetPostHistory implements Tool
         }
 
         $bodyPoints = is_array($post->body_points)
-            ? implode("\n", array_map(fn ($p, $i) => ($i + 1) . ". {$p}", $post->body_points, array_keys($post->body_points)))
+            ? implode("\n", array_map(fn ($p, $i) => ($i + 1).". {$p}", $post->body_points, array_keys($post->body_points)))
             : 'None';
 
         $hashtags = is_array($post->suggested_hashtags)
@@ -34,14 +34,14 @@ class GetPostHistory implements Tool
         return implode("\n", [
             "Post ID: {$post->id}",
             "Hook: {$post->hook_propose}",
-            "Body Points:",
+            'Body Points:',
             $bodyPoints,
             '',
             "Readability Score: {$post->technical_readability_score}",
             "Hashtags: {$hashtags}",
             "Tone Justification: {$post->tone_compliance_justification}",
             "Status: {$post->statut?->value}",
-            "Posted At: " . ($post->posted_at ? $post->posted_at->toIso8601String() : 'Not posted'),
+            'Posted At: '.($post->posted_at ? $post->posted_at->toIso8601String() : 'Not posted'),
         ]);
     }
 
