@@ -592,6 +592,9 @@ pest()->extend(TestCase::class)
 
 - All tests automatically refresh the database
 - The `phpunit.xml` file uses an SQLite in-memory database for testing
+- The queue is faked using `Bus::fake()` to prevent real job execution
+- AI generation calls are mocked via `$this->mock(AiGenerationService::class)` or intercepted via `Http::fake()`
+- **No external AI provider is contacted while running tests**
 
 ### Test Coverage
 
@@ -605,6 +608,8 @@ pest()->extend(TestCase::class)
 - **Enums:** Value correctness and count assertions
 - **Models:** Fillable attributes, casts, relationships, factories, traits
 - **Services:** AuthService, BlueprintService, AiGenerationService
+
+**Response codes tested:** Login (200 / 401), Protected routes (401 / 200), Validation (422), Asynchronous content generation (202 + `Bus::fake()`).
 
 ### Running Tests
 
@@ -672,3 +677,49 @@ http://127.0.0.1:8000/docs
 # 📁 Storage
 
 No file uploads are used in this project. All data is stored in the database.
+
+---
+
+# ⚙️ Continuous Integration
+
+A GitHub Actions workflow is configured at `.github/workflows/ci.yml`.
+
+It runs automatically on:
+- **Push** to the `main` branch
+- **Pull request** targeting the `main` branch
+
+The workflow:
+- Installs PHP 8.3 with SQLite extensions
+- Caches Composer dependencies for faster runs
+- Installs project dependencies via `composer install`
+- Prepares the Laravel environment (`.env`, `APP_KEY`, SQLite database)
+- Checks coding style with Laravel Pint
+- Runs database migrations
+- Executes all Pest tests
+
+A green check ✅ means all tests pass. A red cross ❌ indicates failing tests.
+
+---
+
+# 🚀 Deployment
+
+Deployment to **Azure** is planned as the next phase of the project.
+
+This section will be updated after production deployment. Production deployment will include:
+- Production environment configuration
+- Queue worker for asynchronous AI generation
+- `APP_DEBUG=false`
+- Public API URL
+
+---
+
+# 📁 Documentation Assets
+
+The `docs/` directory contains:
+- `testlocal.png` — Local test execution screenshot
+- `testgithubactions.png` — GitHub Actions CI pipeline screenshot
+- `CI.md` — CI workflow documentation
+
+![Local Test Screenshot](docs/testlocal.png)
+
+![GitHub Actions Screenshot](docs/testgithubactions.png)
