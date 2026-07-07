@@ -1084,4 +1084,4 @@ The `docs/` directory contains:
 
 ![GitHub Actions Screenshot](docs/testgithubactions.png)
 
-![GitHub Actions Screenshot](docs/testgithubactions.png)
+![deployement Screenshot](docs/testapiazure.png)
