@@ -4,8 +4,10 @@ use App\Enums\RawContentStatus;
 use App\Models\Blueprint;
 use App\Models\RawContent;
 use App\Models\User;
+use Illuminate\Support\Facades\Bus;
 
 test('raw content defaults to pending status', function () {
+    Bus::fake();
     $user = User::factory()->create();
     $blueprint = Blueprint::factory()->create(['user_id' => $user->id]);
     $token = $user->createToken('api-token')->plainTextToken;
