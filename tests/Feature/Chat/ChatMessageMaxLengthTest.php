@@ -3,6 +3,7 @@
 use App\Models\GeneratedPost;
 use App\Models\RawContent;
 use App\Models\User;
+use Illuminate\Support\Facades\Http;
 
 beforeEach(function () {
     $this->user = User::factory()->create();
@@ -25,6 +26,11 @@ test('message exceeding 5000 characters is rejected', function () {
 });
 
 test('message at exactly 5000 characters is accepted', function () {
+    Http::fake([
+        'api.openai.com/*' => Http::response(['choices' => [['message' => ['content' => '']]]], 200),
+        'api.groq.com/*' => Http::response(['choices' => [['message' => ['content' => '']]]], 200),
+    ]);
+
     $rawContent = RawContent::factory()->create([
         'user_id' => $this->user->id,
     ]);
