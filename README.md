@@ -789,6 +789,8 @@ The following software was installed:
 ```bash
 cd /var/www
 sudo git clone https://github.com/BEN-ESSAHRAOUI-Yassine/ThreadForgeAPI.git threadforgeapi
+
+sudo chown -R ybenessahraoui:ybenessahraoui /var/www/threadforgeapi
 ```
 
 The repository is cloned from GitHub into `/var/www/threadforgeapi`. The `/var/www` directory is the standard location for web application files on Linux. Nginx will serve the application from the `public/` subdirectory.
@@ -877,7 +879,10 @@ Reloads the grant tables to apply the changes immediately.
 ```bash
 php artisan migrate --force
 ```
-
+If you have seeders:
+```bash
+php artisan db:seed --force
+```
 Runs all pending database migrations to create the application tables (users, blueprints, raw_contents, generated_posts, personal_access_tokens, jobs, sessions, etc.). The `--force` flag is required in production because Laravel prompts for confirmation when `APP_ENV=production` to prevent accidental data loss.
 
 ---
@@ -896,7 +901,14 @@ The `optimize` command consolidates Laravel's configuration, routes, and service
 
 ---
 
-## 11. Nginx Configuration
+## 11. Set permissions
+```bash
+sudo chown -R www-data:www-data /var/www/threadforgeapi
+
+sudo find storage -type d -exec chmod 775 {} \;
+sudo find bootstrap/cache -type d -exec chmod 775 {} \;
+```
+## 12. Nginx Configuration
 
 The following server block was created at `/etc/nginx/sites-available/threadforgeapi`:
 
@@ -982,7 +994,7 @@ Restarts Nginx to apply the new configuration.
 
 ---
 
-## 12. Queue Worker Service
+## 13. Queue Worker Service
 
 A systemd service was created at `/etc/systemd/system/threadforge-worker.service`:
 
@@ -1058,7 +1070,7 @@ Manually running the worker would require an active SSH session and would stop w
 
 ---
 
-## 13. Deployment Verification
+## 14. Deployment Verification
 
 The following checks confirmed the deployment was successful:
 
