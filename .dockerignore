@@ -1,0 +1,8 @@
+vendor
+node_modules
+.git
+storage/logs
+.env
+PROMPT.md
+PROJECT_CONTEXT.md
+opencode.json
